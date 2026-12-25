@@ -88,5 +88,6 @@ export async function snapshot(page: Page, name: string, fullPage = false): Prom
   if (!process.env.E2E_SCREENSHOTS) return;
   const dir = path.join(__dirname, ".artifacts");
   mkdirSync(dir, { recursive: true });
-  await page.screenshot({ path: path.join(dir, `${name}.png`), fullPage });
+  // Finish entrance animations first, so a screen is never caught half faded in.
+  await page.screenshot({ path: path.join(dir, `${name}.png`), fullPage, animations: "disabled" });
 }

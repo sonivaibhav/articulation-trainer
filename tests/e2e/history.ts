@@ -157,7 +157,7 @@ export function buildBackup(lastDay: string, count: number): Backup {
       scenario,
       plan,
       summary: summarizeSession(sessionTakes),
-      focusForNext: sessionTakes[1].coaching?.nextFocus ?? null,
+      focusForNext: sessionTakes[sessionTakes.length - 1].coaching?.nextFocus ?? null,
       demo: false,
     });
   }

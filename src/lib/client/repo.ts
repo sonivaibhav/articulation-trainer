@@ -159,10 +159,10 @@ export async function getAudio(takeId: string): Promise<{ data: ArrayBuffer; mim
 export async function refreshSessionSummary(sessionId: string): Promise<void> {
   const takes = await listTakes(sessionId);
   const summary = summarizeSession(takes);
-  // The cue after the second take is the one that survived a retry, so it is
-  // the best thing to carry forward. Fall back to the latest one available.
+  // Carry the latest cue forward. After the last take this is the one the
+  // review shows under "Carry into your next session", so every screen agrees.
   const withCue = takes.filter((t) => t.coaching?.nextFocus);
-  const carried = withCue.find((t) => t.kind === "sharpen") ?? withCue[withCue.length - 1];
+  const carried = withCue[withCue.length - 1];
   const patch: Partial<SessionRecord> = { summary, focusForNext: carried?.coaching?.nextFocus ?? null };
   // Sample transcripts and sample coaching must not count as the user's own results.
   const reviewed = takes.filter((t) => t.transcript);

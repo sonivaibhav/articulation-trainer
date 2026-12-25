@@ -2,6 +2,7 @@ import { expect, openSession, seconds, snapshot, startClock, startSession, tab, 
 
 test.describe("the daily session", () => {
   test("runs from the first tap to the streak screen", async ({ page }) => {
+    let carried = "";
     await startClock(page);
     await page.goto("/");
 
@@ -70,6 +71,14 @@ test.describe("the daily session", () => {
       }
       await snapshot(page, "07-review", true);
 
+      // The last take's cue is the one to carry forward.
+      carried = await page
+        .getByRole("tabpanel")
+        .getByText("Carry into your next session")
+        .locator("xpath=following-sibling::p")
+        .innerText();
+      expect(carried.length).toBeGreaterThan(5);
+
       // The recording made a moment ago is on the device and plays.
       await page.getByRole("button", { name: "Play take 3" }).click();
       await expect(page.getByRole("button", { name: "Pause take 3" })).toBeVisible();
@@ -79,9 +88,12 @@ test.describe("the daily session", () => {
     await test.step("finishing shows the streak and marks today as done", async () => {
       await page.getByRole("button", { name: "Finish session" }).click();
       await expect(page.getByText("day streak", { exact: true })).toBeVisible();
+      // The streak screen and the home screen repeat the cue the review ended on.
+      await expect(page.getByText(carried, { exact: true }).filter({ visible: true })).toHaveCount(1);
       await snapshot(page, "08-streak");
       await page.getByRole("button", { name: "Done", exact: true }).click();
       await expect(page.getByRole("link", { name: "Review today's session" })).toBeVisible();
+      await expect(page.getByText(carried, { exact: true }).filter({ visible: true })).toHaveCount(1);
       await expect(page.getByText("1-day streak. 2 more days to reach 3.")).toBeVisible();
       await snapshot(page, "09-home-done", true);
     });
