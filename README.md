@@ -87,6 +87,9 @@ ANTHROPIC_API_KEY=...    # https://platform.claude.com
 Deepgram (`nova-3`) keeps every "um" and "uh" and gives the time of each word,
 so pace, pauses and fillers are exact. Claude writes the coaching.
 
+Deepgram starts a new account with free credit. The Claude API has no free
+tier: a new account buys credits first, $5 at the least.
+
 On your own computer you can use Claude without creating a key:
 
 ```bash
@@ -210,15 +213,16 @@ figures are estimates from those prices, not measurements. A session has at most
 | Demo mode | sample | sample | $0 | $0 |
 | Groq free tier | free, rate limited | free, rate limited | $0 | $0 |
 | Groq paid | $0.04 per hour of audio | $0.33 / $0.71 per million tokens | about $0.01 | about $0.35 |
-| Deepgram + Claude Haiku 5.5 | $0.0043 per minute | $0.10 / $0.50 per million tokens | about $0.03 | under $1 |
-| Deepgram + Claude Sonnet 5.6 | $0.0043 per minute | $2 / $10 per million tokens | $0.08 to $0.13 | $2.50 to $4 |
-| Deepgram + Claude Opus 5.6 | $0.0043 per minute | $4 / $20 per million tokens | $0.14 to $0.24 | $4 to $7 |
+| Deepgram + Claude Haiku 5.5 | $0.0048 per minute | $0.10 / $0.50 per million tokens | about $0.03 | under $1 |
+| Deepgram + Claude Sonnet 5.6 | $0.0048 per minute | $2 / $10 per million tokens | $0.08 to $0.13 | $2.50 to $4 |
+| Deepgram + Claude Opus 5.6 | $0.0048 per minute | $4 / $20 per million tokens | $0.14 to $0.24 | $4 to $7 |
 
 The coaching estimates assume 6,000 to 9,000 input tokens and 4,500 to 9,000
 output tokens per session, which includes the model's thinking.
 
-Deepgram gave new accounts $200 of credit at the time of writing, which covers
-several thousand sessions. Hosting on Vercel Hobby is free for personal use.
+Deepgram gave new accounts $200 of credit at the time of writing, with no card
+needed and no expiry, which covers several thousand sessions. Hosting on Vercel
+Hobby is free for personal use.
 Check the current numbers before relying on them:
 [Deepgram](https://deepgram.com/pricing), [Groq](https://groq.com/pricing),
 [Claude](https://platform.claude.com/docs/en/about-claude/pricing),
