@@ -1,0 +1,335 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens. The app is dark by default and follows the system when it
+ * asks for a light theme. Components only use the role names below, so a
+ * rebrand is a change to this block.
+ */
+:root {
+  color-scheme: dark;
+
+  --bg: #0b0d12;
+  --surface: #13161e;
+  --surface-2: #1b1f2b;
+  --line: rgba(255, 255, 255, 0.09);
+  --line-strong: rgba(255, 255, 255, 0.17);
+
+  --text: #eef0f6;
+  --muted: #a3abbd;
+  --faint: #7d8699;
+
+  --accent: #8b7cff;
+  --accent-text: #a79bff;
+  --accent-solid: #6f5cf5;
+  --accent-solid-hover: #7c6af7;
+  --accent-soft: rgba(139, 124, 255, 0.14);
+
+  --good: #3ddc97;
+  --warn: #f6b44b;
+  --bad: #ff6b7d;
+  --good-soft: rgba(61, 220, 151, 0.13);
+  --warn-soft: rgba(246, 180, 75, 0.14);
+  --bad-soft: rgba(255, 107, 125, 0.14);
+
+  /* Transcript highlights: background tints that keep body text readable. */
+  --hl-hesitation: #4a2630;
+  --hl-crutch: #4a3a1c;
+  --hl-hedge: #1f3a52;
+  --hl-point: rgba(139, 124, 255, 0.16);
+
+  /* Charts. */
+  --viz-series: #8b7cff;
+  --viz-wash: rgba(139, 124, 255, 0.12);
+  --viz-mute: #5c6478;
+  --viz-grid: #232836;
+  --viz-axis: #3a4152;
+
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 12px 32px -18px rgba(0, 0, 0, 0.8);
+  --radius: 20px;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+
+    --bg: #f6f7fb;
+    --surface: #ffffff;
+    --surface-2: #eef0f6;
+    --line: rgba(11, 13, 18, 0.1);
+    --line-strong: rgba(11, 13, 18, 0.2);
+
+    --text: #12141a;
+    --muted: #565f70;
+    --faint: #657084;
+
+    --accent: #5b47f5;
+    --accent-text: #5b47f5;
+    --accent-solid: #5b47f5;
+    --accent-solid-hover: #4a36e6;
+    --accent-soft: rgba(91, 71, 245, 0.09);
+
+    --good: #0c8f57;
+    --warn: #b26a00;
+    --bad: #d6334b;
+    --good-soft: rgba(12, 143, 87, 0.1);
+    --warn-soft: rgba(178, 106, 0, 0.11);
+    --bad-soft: rgba(214, 51, 75, 0.09);
+
+    --hl-hesitation: #ffd9de;
+    --hl-crutch: #ffe8bf;
+    --hl-hedge: #d6e8ff;
+    --hl-point: rgba(91, 71, 245, 0.1);
+
+    --viz-series: #5b47f5;
+    --viz-wash: rgba(91, 71, 245, 0.1);
+    --viz-mute: #9aa3b5;
+    --viz-grid: #e7e9f0;
+    --viz-axis: #c5cad6;
+
+    --shadow: 0 1px 2px rgba(16, 24, 40, 0.05), 0 12px 28px -20px rgba(16, 24, 40, 0.28);
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--text);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
+  --color-accent-solid: var(--accent-solid);
+  --color-accent-solid-hover: var(--accent-solid-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-good: var(--good);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --color-good-soft: var(--good-soft);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad-soft: var(--bad-soft);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --radius-card: var(--radius);
+  --shadow-card: var(--shadow);
+  --animate-rise: rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-fade: fade 0.3s ease-out both;
+  --animate-pop: pop 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  --animate-pulse-dot: pulse-dot 1.4s ease-in-out infinite;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
+}
+
+@keyframes confetti-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -20px, 0) rotate(0deg);
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift, 0px), 340px, 0) rotate(var(--spin, 360deg));
+  }
+}
+
+html {
+  height: 100%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+/* A soft glow behind the top of every screen. Decorative only. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 340px;
+  background: radial-gradient(60% 100% at 50% 0%, var(--accent-soft), transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+button,
+a,
+[role="button"],
+summary {
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+::selection {
+  background: var(--accent-soft);
+}
+
+textarea,
+input,
+select {
+  /* 16px stops iOS Safari from zooming the page when a field is focused. */
+  font-size: 16px;
+}
+
+dialog::backdrop {
+  background: rgba(4, 6, 10, 0.62);
+  backdrop-filter: blur(3px);
+}
+
+.safe-top {
+  padding-top: max(env(safe-area-inset-top), 0.75rem);
+}
+
+.safe-bottom {
+  padding-bottom: max(env(safe-area-inset-bottom), 0.75rem);
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+.hl-hesitation,
+.hl-crutch,
+.hl-hedge {
+  border-radius: 6px;
+  padding: 1px 4px;
+  margin: 0 -1px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.hl-hesitation {
+  background: var(--hl-hesitation);
+}
+
+.hl-crutch {
+  background: var(--hl-crutch);
+}
+
+.hl-hedge {
+  background: var(--hl-hedge);
+}
+
+.hl-point {
+  background: var(--hl-point);
+  border-radius: 8px;
+  box-shadow: inset 2px 0 0 var(--accent);
+  padding: 2px 6px 2px 8px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: 0;
+  width: 8px;
+  height: 12px;
+  border-radius: 2px;
+  opacity: 0;
+  animation: confetti-fall 1.9s cubic-bezier(0.2, 0.6, 0.4, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .confetti-piece {
+    display: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .hl-hesitation,
+  .hl-crutch,
+  .hl-hedge {
+    outline: 1px solid CanvasText;
+  }
+}
+
+/* Each highlight also has its own underline style, so the three kinds can be
+   told apart without relying on colour. */
+.hl-hesitation,
+.hl-crutch,
+.hl-hedge {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
+}
+
+.hl-hesitation {
+  text-decoration-style: wavy;
+}
+
+.hl-crutch {
+  text-decoration-style: solid;
+}
+
+.hl-hedge {
+  text-decoration-style: dotted;
+}
